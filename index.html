@@ -1,0 +1,178 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SaaSify - Modern SaaS Homepage</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  /* Reset */
+  * { margin:0; padding:0; box-sizing:border-box; font-family:'Inter', sans-serif; }
+  body { background:#f7f8fc; color:#333; }
+  a { text-decoration:none; color:inherit; }
+  img { max-width:100%; display:block; }
+
+  /* Header */
+  header { 
+    position: sticky; top:0; background:#4f46e5; color:white; 
+    display:flex; justify-content:space-between; align-items:center; padding:20px 50px; z-index:1000;
+  }
+  .logo { font-size:1.8rem; font-weight:700; }
+  nav { display:flex; align-items:center; gap:25px; }
+  nav a { font-weight:600; transition:0.3s; }
+  nav a:hover { color:#c7d2fe; }
+  .btn-cta { 
+    background:#c7d2fe; color:#4f46e5; padding:10px 25px; border-radius:25px; font-weight:700; transition:0.3s;
+  }
+  .btn-cta:hover { background:#a5b4fc; }
+
+  /* Hero */
+  .hero { 
+    position:relative; 
+    background: linear-gradient(90deg, rgba(79,70,229,0.85), rgba(124,58,237,0.85)), url('https://source.unsplash.com/1600x900/?technology,startup') center/cover no-repeat; 
+    text-align:center; padding:120px 20px; color:white; 
+  }
+  .hero h1 { font-size:3rem; margin-bottom:20px; line-height:1.2; }
+  .hero p { font-size:1.2rem; max-width:600px; margin:0 auto 40px; opacity:0.9; }
+  .hero .btn-primary { background:#c7d2fe; color:#4f46e5; padding:15px 40px; font-weight:700; border:none; border-radius:40px; cursor:pointer; transition:0.3s; }
+  .hero .btn-primary:hover { background:#a5b4fc; }
+
+  /* Features */
+  .features { max-width:1200px; margin:80px auto; display:flex; justify-content:space-around; flex-wrap:wrap; gap:30px; }
+  .feature-card { background:white; border-radius:15px; padding:30px; width:300px; text-align:center; box-shadow:0 10px 25px rgba(0,0,0,0.05); transition:transform 0.3s ease, box-shadow 0.3s ease; }
+  .feature-card:hover { transform:translateY(-10px); box-shadow:0 15px 35px rgba(0,0,0,0.1); }
+  .feature-card img { width:60px; margin-bottom:20px; }
+  .feature-card h3 { margin-bottom:15px; color:#4f46e5; }
+  .feature-card p { font-size:0.95rem; color:#555; }
+
+  /* Pricing */
+  .pricing { max-width:1200px; margin:80px auto; display:flex; justify-content:center; gap:30px; flex-wrap:wrap; padding:0 20px; }
+  .pricing-card { background:white; border-radius:15px; padding:40px 30px; width:300px; text-align:center; box-shadow:0 10px 25px rgba(0,0,0,0.05); transition:transform 0.3s ease; }
+  .pricing-card:hover { transform:translateY(-10px); }
+  .pricing-card h3 { margin-bottom:10px; color:#4f46e5; }
+  .pricing-card p.price { font-size:2rem; margin:20px 0; font-weight:700; }
+  .pricing-card ul { list-style:none; margin-bottom:25px; }
+  .pricing-card ul li { margin:12px 0; color:#555; }
+  .pricing-card .btn-primary { padding:12px 30px; border-radius:25px; }
+
+  /* Testimonials slider (CSS only) */
+  .testimonials { max-width:1000px; margin:80px auto; text-align:center; padding:0 20px; overflow:hidden; position:relative; }
+  .testimonials h2 { font-size:2rem; margin-bottom:50px; color:#4f46e5; }
+  .testimonial-track { display:flex; width:300%; animation:slide 15s infinite linear; }
+  .testimonial-card { background:white; border-radius:15px; padding:30px; margin:0 15px; box-shadow:0 10px 25px rgba(0,0,0,0.05); flex:1; }
+  .testimonial-card p { font-style:italic; margin-bottom:15px; color:#555; }
+  .testimonial-card h4 { color:#46e5bd; font-weight:600; }
+
+  @keyframes slide {
+    0% { transform: translateX(0); }
+    33% { transform: translateX(-33.33%); }
+    66% { transform: translateX(-66.66%); }
+    100% { transform: translateX(0); }
+  }
+
+  /* Footer */
+  footer { background:#27272a; color:#a1a1aa; text-align:center; padding:40px 20px; margin-top:50px; }
+  footer .social { margin-top:15px; display:flex; justify-content:center; gap:15px; }
+  footer .social a { color:#a1a1aa; transition:0.3s; }
+  footer .social a:hover { color:#c7d2fe; }
+
+  /* Responsive */
+  @media(max-width:768px){
+    header { flex-direction:column; align-items:flex-start; }
+    nav { margin-top:10px; flex-wrap:wrap; gap:15px; }
+    .features, .pricing { flex-direction:column; align-items:center; }
+    .hero h1 { font-size:2.2rem; }
+    .testimonial-track { flex-direction:column; animation:none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<header>
+  <div class="logo">SaaSify</div>
+  <nav>
+    <a href="#">Home</a>
+    <a href="#">Features</a>
+    <a href="#">Pricing</a>
+    <a href="#">Testimonials</a>
+    <a href="#">Contact</a>
+    <a class="btn-cta" href="#">Sign Up</a>
+  </nav>
+</header>
+
+<!-- Hero Section -->
+<section class="hero">
+  <h1>Build. Grow. Scale. All in One Platform.</h1>
+  <p>Manage your projects, teams, and customers efficiently with our powerful SaaS platform.</p>
+  <button class="btn-primary">Get Started Free</button>
+</section>
+
+<!-- Features -->
+<section class="features">
+  <div class="feature-card">
+    <img src="https://img.icons8.com/ios-filled/50/4f46e5/cloud.png" alt="Cloud">
+    <h3>Secure Cloud</h3>
+    <p>Access your data anytime, anywhere with enterprise-grade security.</p>
+  </div>
+  <div class="feature-card">
+    <img src="https://img.icons8.com/ios-filled/50/4f46e5/automation.png" alt="Automation">
+    <h3>Automation</h3>
+    <p>Save time with automated workflows and smart task management.</p>
+  </div>
+  <div class="feature-card">
+    <img src="https://img.icons8.com/ios-filled/50/4f46e5/teamwork.png" alt="Collaboration">
+    <h3>Collaboration</h3>
+    <p>Work seamlessly with your team in real-time with easy communication tools.</p>
+  </div>
+</section>
+
+<!-- Pricing -->
+<section class="pricing">
+  <div class="pricing-card">
+    <h3>Basic</h3>
+    <p class="price">$10/mo</p>
+    <ul>
+      <li>5 Projects</li>
+      <li>10 Users</li>
+      <li>Email Support</li>
+    </ul>
+    <button class="btn-primary">Start Free Trial</button>
+  </div>
+  <div class="pricing-card">
+    <h3>Pro</h3>
+    <p class="price">$30/mo</p>
+    <ul>
+      <li>20 Projects</li>
+      <li>50 Users</li>
+      <li>Priority Support</li>
+    </ul>
+    <button class="btn-primary">Start Free Trial</button>
+  </div>
+  <div class="pricing-card">
+    <h3>Enterprise</h3>
+    <p class="price">Custom</p>
+    <ul>
+      <li>Unlimited Projects</li>
+      <li>Unlimited Users</li>
+      <li>Dedicated Support</li>
+    </ul>
+    <button class="btn-primary">Contact Sales</button>
+  </div>
+</section>
+
+<!-- Testimonials -->
+<section class="testimonials">
+  <h2>What Our Customers Say</h2>
+  <div class="testimonial-track">
+    <div class="testimonial-card">
+      <p>"SaaSify has transformed the way our team collaborates. Highly recommended!"</p>
+      <h4>- Alex Johnson</h4>
+    </div>
+    <div class="testimonial-card">
+      <p>"Our productivity increased by 40% after using SaaSify."</p>
+      <h4>- Maria Smith</h4>
+    </div>
+    <div class="testimonial-card">
+      <p>"Amazing platform w
